@@ -1,0 +1,264 @@
+/* ---------------------------------------------------------------
+   CV-APP — Minimalist dark theme
+   --------------------------------------------------------------- */
+
+/* Google Fonts: Inter (UI) + Source Serif 4 (resume body) + JetBrains Mono (accent) */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* Design tokens */
+:root {
+  --bg: #0e0e10;
+  --surface: #16161a;
+  --fg: #e8e8ea;
+  --muted: #8a8a93;
+  --accent: #7cc4c0;
+  --accent-hover: #93d6d2;
+  --accent-soft: rgba(124, 196, 192, 0.2);
+  --border: #26262c;
+
+  --radius: 8px;
+  --radius-sm: 4px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --max-width: 1200px;
+}
+
+/* Global reset + base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4 {
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+p {
+  color: var(--fg);
+}
+
+/* Page layout */
+#rootdiv {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: var(--space-6);
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--space-6);
+}
+
+/* Shared card surface */
+.pane {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--space-5);
+}
+
+/* Form */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 280px;
+  flex: 0 0 320px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.field-label {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.field-input {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  outline: none;
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.field-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.field-input:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.field-textarea {
+  min-height: 72px;
+  line-height: 1.5;
+  resize: vertical;
+  font-family: var(--font-sans);
+}
+
+/* Submit button */
+.submit-btn {
+  margin-top: var(--space-2);
+  background: var(--accent);
+  color: #0e0e10;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 14px;
+  padding: 10px 16px;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: transform 80ms ease, background 120ms ease, opacity 120ms ease;
+}
+
+.submit-btn:hover:not(:disabled) {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.submit-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.submit-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Resume */
+.resume {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  flex: 1 1 auto;
+  min-width: 0;
+
+  /* Professional CV paper look — light surface, soft shadow, serif body */
+  background: #fafafa;
+  color: #1a1a1c;
+  border: 1px solid #d8d8dc;
+  border-radius: var(--radius);
+  padding: 48px 56px;
+  font-family: var(--font-serif);
+  font-size: 15px;
+  line-height: 1.6;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.name {
+  font-family: var(--font-sans);
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #1a1a1c;
+  margin: 0;
+}
+
+.contact {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  color: #4a4a52;
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid #c8c8cc;
+  word-break: break-word;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.section-title {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #1a1a1c;
+  padding-bottom: var(--space-1);
+  border-bottom: 1px solid #b8b8bc;
+  margin: 0;
+}
+
+.section-body {
+  font-size: 15px;
+  color: #2a2a2e;
+  white-space: pre-wrap;
+  word-break: break-word;
+  line-height: 1.65;
+}
+
+/* Responsive: stack columns on narrow viewports */
+@media (max-width: 768px) {
+  #rootdiv {
+    flex-direction: column;
+    gap: var(--space-5);
+    padding: var(--space-4);
+  }
+
+  .form {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .name {
+    font-size: 26px;
+  }
+
+  .resume {
+    padding: 32px 28px;
+  }
+}
